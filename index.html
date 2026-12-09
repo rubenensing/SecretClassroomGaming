@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Gamen in de klas</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="app">
+
+    <!-- Bovenbalk met score, combo en levens -->
+    <header id="topbalk">
+      <h1>🎮 Gamen in de klas</h1>
+      <div id="hud">
+        <div class="hudBlok"><span>Les</span><b id="levelNaam">Wiskunde</b></div>
+        <div class="hudBlok"><span>Score</span><b id="score">0</b></div>
+        <div class="hudBlok"><span>Combo</span><b id="combo">x1</b></div>
+        <div class="hudBlok"><span>Levens</span><b id="levens">❤️❤️❤️</b></div>
+      </div>
+    </header>
+
+    <main id="inhoud">
+
+      <!-- Het klaslokaal -->
+      <section id="links">
+        <div id="klas" data-docent="bord">
+          <div id="raam"><span id="zon">☀️</span><span id="wolk">☁️</span></div>
+
+          <div id="klok">
+            <div id="wijzerKlein"></div>
+            <div id="wijzerGroot"></div>
+          </div>
+
+          <div id="bord"><p id="bordTekst"></p></div>
+
+          <div id="kijkKegel"></div>
+          <div id="docent">👩‍🏫</div>
+          <div id="bubbel">✍️</div>
+
+          <div id="rij1" class="rij"></div>
+          <div id="rij2" class="rij"></div>
+
+          <div id="speler">
+            <div id="spelerEmoji">🙂</div>
+            <div id="spelerBank"><span id="spelerItem">📚</span></div>
+          </div>
+
+          <div id="flits"></div>
+
+          <div id="overlay">
+            <div id="overlayKaart">
+              <h2 id="ovTitel"></h2>
+              <p id="ovTekst"></p>
+              <button id="ovKnop"></button>
+            </div>
+          </div>
+        </div>
+
+        <div id="statusbalk">
+          <div class="status veilig" id="docentStatus">✍️ Docent schrijft op het bord</div>
+          <div class="status" id="spelerStatus">📚 Je let netjes op</div>
+        </div>
+      </section>
+
+      <!-- Zijbalk -->
+      <aside id="rechts">
+        <div class="kaart">
+          <h3>📷 Camera</h3>
+          <video id="video" autoplay playsinline muted></video>
+
+          <!-- Uitslag van het getrainde model -->
+          <div class="label">Wat ziet de computer?</div>
+          <div id="modelUitslag">Model nog niet geladen</div>
+
+          <div class="label">Kans op gamen (streep = grens)</div>
+          <div id="meter"><div id="meterVulling"></div><div id="meterStreep"></div></div>
+          <div class="label" id="kansTekst">Werken 0% • Gamen 0%</div>
+
+          <label class="label" for="gevoeligheid">Gevoeligheid</label>
+          <input id="gevoeligheid" type="range" min="1" max="10" value="7" />
+        </div>
+
+        <div class="kaart">
+          <h3>🎯 Voortgang van de les</h3>
+          <div id="voortgang"><div id="voortgangVulling"></div></div>
+          <p class="label">Highscore: <b id="highscore">0</b></p>
+          <button id="geluidKnop" class="klein">🔊 Geluid aan</button>
+        </div>
+
+        <div class="kaart">
+          <h3>💡 Tips</h3>
+          <ul>
+            <li>Het model herkent of je gamet of werkt. Doe dus echt alsof!</li>
+            <li>Hou je houding aan "Werken" als de docent kijkt.</li>
+            <li>Gamen zonder te stoppen geeft een combo (max x5).</li>
+            <li>Let op: de docent kan ook nep draaien!</li>
+            <li>Herkent hij je niet goed? Verander de gevoeligheid.</li>
+          </ul>
+        </div>
+      </aside>
+
+    </main>
+  </div>
+
+  <!-- Teachable Machine heeft deze twee bibliotheken nodig (internet vereist) -->
+  <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@1.3.1/dist/tf.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@teachablemachine/image@0.8/dist/teachablemachine-image.min.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
