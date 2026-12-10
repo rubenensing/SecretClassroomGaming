@@ -6,8 +6,8 @@
 
 // ---------- Het model ----------
 // Zet model.json, metadata.json en weights.bin samen in de map "model"
-const MODEL_URL = 'model/model.json';
-const METADATA_URL = 'model/metadata.json';
+const MODEL_URL = 'model.json';
+const METADATA_URL = 'metadata.json';
 const LABEL_GAMEN = 'Gamen';     // moet precies kloppen met de naam in Teachable Machine
 const LABEL_WERKEN = 'Werken';
 
